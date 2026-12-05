@@ -8,7 +8,7 @@ sudo apt-get install -y python3 python3-venv python3-pip git ufw
 sudo useradd -r -m -d /opt/novex-node -s /bin/bash novex 2>/dev/null || true
 
 if [ ! -d "/opt/novex-node/.git" ]; then
-    sudo -u novex git clone https://github.comjlmalhdymhmd-web/MAX-CLOUD1.git
+    sudo -u novex git clone https://https://github.com/MAX-CLOUD1.git
 jlmalhdymhmd-web/MAX-CLOUD1.git /opt/novex-node
 else
     cd /opt/novex-node && sudo -u novex git pull origin main
