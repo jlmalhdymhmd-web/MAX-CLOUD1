@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path as _Path
+_ROOT = str(_Path(__file__).resolve().parent.parent)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
 import argparse
 from testnet.node import NovexNode
 from blockchain.network import NovexNetwork
