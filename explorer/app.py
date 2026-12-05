@@ -22,6 +22,9 @@ def secrets_compare(a, b):
     return hmac.compare_digest(a.encode("utf-8"), b.encode("utf-8"))
 
 
+@app.route("/web-wallet")
+def web_wallet(): return render_template("web_wallet.html")
+
 @app.route("/")
 def home():
     db = NovexStorage()

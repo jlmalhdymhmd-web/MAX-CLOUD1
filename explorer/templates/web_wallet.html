@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVEX COIN (NVX) — Web Wallet</title>
+<style>
+body{background:#0b0f19;color:#f1f5f9;font-family:system-ui,sans-serif;margin:0;padding:16px}
+.box{max-width:680px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2a44;padding-bottom:12px;margin-bottom:18px}
+h1{font-size:1.25rem;color:#3b82f6;margin:0}
+a{color:#94a3b8;text-decoration:none;font-size:.9rem}
+.card{background:#131a2a;border:1px solid #1f2a44;border-radius:12px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:.85rem;color:#94a3b8;margin:10px 0 5px}
+input{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #1f2a44;background:#090d16;color:#f1f5f9}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{padding:10px 14px;border:none;border-radius:8px;font-weight:600;cursor:pointer}
+.p{background:#3b82f6;color:#fff}.g{background:#10b981;color:#042f2e;width:100%}
+.o{background:transparent;border:1px solid #1f2a44;color:#f1f5f9}.d{background:#450a0a;color:#fca5a5}
+.mono{font-family:monospace;word-break:break-all;background:#090d16;padding:10px;border-radius:8px;border:1px solid #1f2a44;font-size:.82rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.st{background:#090d16;padding:10px;border-radius:8px;border:1px solid #1f2a44}
+.st strong{display:block;font-size:1.2rem;color:#10b981}
+.msg{padding:10px;border-radius:8px;margin-top:10px;font-size:.88rem;display:none}
+.ok{display:block;background:#064e3b;color:#a7f3d0}.err{display:block;background:#450a0a;color:#fecaca}
+</style>
+</head>
+<body>
+<div class="box">
+<header><h1>NOVEX WEB WALLET (Client-Side)</h1><a href="/">&larr; Explorer</a></header>
+<div class="card" id="setupCard">
+<h3>Create or Import Wallet</h3>
+<p style="color:#94a3b8;font-size:.88rem">Keys are generated and signed locally in your browser. Never sent to any server.</p>
+<button class="p" id="btnGen">+ Generate New NVX Wallet</button>
+<label>Or Import Private Key (64-char Hex):</label>
+<input type="password" id="impKey" placeholder="Paste private key hex...">
+<div class="row"><button class="o" id="btnImp">Import Key</button></div>
+</div>
+<div class="card" id="walCard" style="display:none">
+<div style="display:flex;justify-content:space-between"><strong>Active Wallet</strong><button class="d" id="btnOut">Lock</button></div>
+<label>Address:</label><div class="mono" id="wAddr"></div>
+<div class="stats">
+<div class="st"><span>Balance</span><strong id="wBal">0 NVX</strong></div>
+<div class="st"><span>Nonce</span><strong id="wNon" style="color:#f1f5f9">0</strong></div>
+</div>
+<div class="row">
+<button class="o" id="btnRef">Refresh</button>
+<button class="o" id="btnBak">Backup JSON</button>
+<button class="o" id="btnRev">Show Private Key</button>
+</div>
+<div id="pkBox" style="display:none;margin-top:10px"><label style="color:#fbbf24">Private Key (Secret):</label><div class="mono" id="wPk"></div></div>
+</div>
+<div class="card" id="sndCard" style="display:none">
+<h3>Send NVX</h3>
+<label>Recipient (NVX...):</label><input type="text" id="toAddr" placeholder="NVX...">
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:10px">
+<div><label>Amount (NVX):</label><input type="number" id="amt" min="1" step="1"></div>
+<div><label>Fee (NVX):</label><input type="number" id="fee" min="0" step="1" value="1"></div>
+</div>
+<div class="row"><button class="g" id="btnSend">Sign &amp; Broadcast</button></div>
+<div class="msg" id="txMsg"></div>
+</div>
+</div>
+<script type="module">
+import * as ed from 'https://esm.sh';
+import { sha512 } from 'https://esm.sh';
+ed.etc.sha512Sync = (...m) => sha512(ed.etc.concatBytes(...m));
+const K='nvx_web_pk';let pk=null,pub=null,addr=null,nonce=0;
+const toHex=b=>Array.from(b).map(x=>x.toString(16).padStart(2,'0')).join('');
+const fromHex=h=>{const c=h.trim();if(!/^[0-9a-fA-F]{64}$/.test(c))throw new Error('Need 64-char hex key');const u=new Uint8Array(32);for(let i=0;i<32;i++)u[i]=parseInt(c.substr(i*2,2),16);return u};
+const getAddr=async p=>'NVX'+toHex(new Uint8Array(await crypto.subtle.digest('SHA-256',p))).slice(0,40);
+const canon=o=>{const s={};Object.keys(o).sort().forEach(k=>s[k]=o[k]);return JSON.stringify(s)};
+async function load(h){const b=fromHex(h),p=ed.getPublicKey(b);pk=toHex(b);pub=toHex(p);addr=await getAddr(p);localStorage.setItem(K,pk);document.getElementById('wAddr').textContent=addr;document.getElementById('wPk').textContent=pk;document.getElementById('setupCard').style.display='none';document.getElementById('walCard').style.display='block';document.getElementById('sndCard').style.display='block';await ref()}
+async function ref(){if(!addr)return;const r=await(await fetch('/api/balance/'+addr)).json();document.getElementById('wBal').textContent=(r.balance??0)+' NVX';nonce=r.nonce??0;document.getElementById('wNon').textContent=nonce}
+document.getElementById('btnGen').onclick=()=>load(toHex(ed.utils.randomPrivateKey()));
+document.getElementById('btnImp').onclick=()=>load(document.getElementById('impKey').value).catch(e=>alert(e.message));
+document.getElementById('btnRef').onclick=ref;
+document.getElementById('btnRev').onclick=()=>{const x=document.getElementById('pkBox');x.style.display=x.style.display==='none'?'block':'none'};
+document.getElementById('btnBak').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({network:'NOVEX',address:addr,public_key:pub,private_key:pk},null,2)]));a.download=addr+'.json';a.click()};
+document.getElementById('btnOut').onclick=()=>{if(confirm('Clear wallet?')){localStorage.removeItem(K);location.reload()}};
+document.getElementById('btnSend').onclick=async()=>{const m=document.getElementById('txMsg');m.className='msg';try{const to=document.getElementById('toAddr').value.trim(),amount=parseInt(document.getElementById('amt').value,10),fee=parseInt(document.getElementById('fee').value||'0',10);if(!to.startsWith('NVX'))throw new Error('Invalid NVX address');if(!amount||amount<=0)throw new Error('Invalid amount');await ref();const data={sender:addr,receiver:to,amount,nonce,public_key:pub};if(fee>0)data.fee=fee;const sig=toHex(ed.sign(new TextEncoder().encode(canon(data)),fromHex(pk)));const res=await(await fetch('/api/transactions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data,signature:sig})})).json();if(!res.success)throw new Error(res.error||res.message||'Rejected');m.textContent='Sent! Block #'+res.block_index;m.className='msg ok';await ref()}catch(e){m.textContent=e.message;m.className='msg err'}};
+if(localStorage.getItem(K))load(localStorage.getItem(K)).catch(()=>localStorage.removeItem(K));
+</script></body></html>
