@@ -1,0 +1,15 @@
+[Unit]
+Description=NOVEX COIN (NVX) Full Node & Block Explorer
+After=network.target
+
+[Service]
+Type=simple
+User=novex
+WorkingDirectory=/opt/novex-node
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/novex-node/venv/bin/gunicorn --workers 1 --threads 4 --bind 0.0.0.0:5000 explorer.app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

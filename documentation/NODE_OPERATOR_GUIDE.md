@@ -18,7 +18,7 @@ Clone the repository and install the required cryptographic and web dependencies
 
 ```bash
 git clone https://github.com
-cd NOVEX-COIN
+cd MAX-CLOUD1
 pip install -r requirements.txt
 ```
 
