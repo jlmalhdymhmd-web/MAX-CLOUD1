@@ -1,0 +1,17 @@
+# Sensitive Encrypted Wallets & Backups (NEVER COMMIT)
+*.enc
+*.bak
+
+# Local SQLite Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Node Admin Keys
+*.key

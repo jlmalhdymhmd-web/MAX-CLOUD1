@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVEX Transaction</title>
+<style>
+body{background:#080f20;color:white;font-family:Arial;padding:15px}
+.card{background:#17233f;padding:18px;border-radius:12px;margin:15px 0;overflow-wrap:anywhere}
+h2,a{color:#19c9ff}
+.hash{direction:ltr;text-align:left;word-break:break-all;font-size:12px}
+</style>
+</head>
+<body>
+<h2>NOVEX COIN</h2>
+<a href="/">← الرئيسية</a>
+
+<div class="card">
+<h3>تفاصيل المعاملة</h3>
+<p>Transaction ID:</p>
+<div class="hash">{{ tx.tx_id }}</div>
+<p>من المحفظة:</p>
+<div class="hash">{{ tx.sender }}</div>
+<p>إلى المحفظة:</p>
+<div class="hash">{{ tx.receiver }}</div>
+<p>المبلغ: {{ tx.amount }} NVX</p>
+<p>Nonce: {{ tx.nonce }}</p>
+<p>Block: <a href="/block/{{ tx.block_index }}">{{ tx.block_index }}</a></p>
+<p>التحقق من التوقيع:
+{% if valid %}
+<span style="color:#35e69b">صحيح ✓</span>
+{% else %}
+<span style="color:#ff5555">غير صحيح ✗</span>
+{% endif %}
+</p>
+<p>المفتاح العام:</p>
+<div class="hash">{{ tx.public_key }}</div>
+<p>التوقيع الرقمي:</p>
+<div class="hash">{{ tx.signature }}</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVEX BLOCK DETAILS</title>
+<style>
+body {
+    background:#080f20;
+    color:white;
+    font-family:Arial;
+    padding:15px;
+}
+.card {
+    background:#17233f;
+    padding:18px;
+    border-radius:12px;
+    margin:15px 0;
+}
+h2,a {color:#19c9ff}
+.label {color:#19c9ff;margin-top:18px}
+.hash {
+    direction:ltr;
+    text-align:left;
+    word-break:break-all;
+    font-size:12px;
+    background:#101a30;
+    padding:10px;
+    border-radius:7px;
+}
+.amount {color:#35e69b;font-weight:bold}
+</style>
+</head>
+<body>
+
+<h2>NOVEX COIN</h2>
+<a href="/">← الصفحة الرئيسية</a>
+
+<div class="card">
+<h3>تفاصيل Block #{{ block.block_index }}</h3>
+
+<p class="label">Block Hash</p>
+<div class="hash">{{ block.block_hash }}</div>
+
+<p class="label">Previous Hash</p>
+<div class="hash">{{ block.previous_hash }}</div>
+
+<p>Timestamp: {{ block.timestamp }}</p>
+<p>Nonce: {{ block.nonce }}</p>
+<p>عدد المعاملات: {{ block.transactions|length }}</p>
+</div>
+
+<h3>تفاصيل المعاملات داخل البلوك</h3>
+
+{% for tx in block.transactions %}
+<div class="card">
+
+<p class="label">عنوان المرسل (Sender)</p>
+<div class="hash">{{ tx.data.sender }}</div>
+
+<p class="label">عنوان المستلم (Receiver)</p>
+<div class="hash">{{ tx.data.receiver }}</div>
+
+<p class="label">المبلغ</p>
+<p class="amount">{{ tx.data.amount }} NVX</p>
+
+<p>Nonce: {{ tx.data.nonce }}</p>
+
+<p class="label">التوقيع الرقمي</p>
+<div class="hash">{{ tx.signature }}</div>
+
+<a href="/transaction/{{ tx.signature }}">عرض تفاصيل المعاملة ←</a>
+
+</div>
+{% else %}
+<p>لا توجد معاملات في هذا البلوك.</p>
+{% endfor %}
+
+</body>
+</html>

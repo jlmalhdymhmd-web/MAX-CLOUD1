@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVEX COIN Explorer</title>
+<style>
+body {
+    margin: 0;
+    padding: 15px;
+    background: #080f20;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+.header, .card {
+    background: #17233f;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+.header {
+    text-align: center;
+    border-bottom: 3px solid #19c9ff;
+}
+h2 { color: #19c9ff; }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+.stat {
+    background: #202f50;
+    padding: 14px 5px;
+    border-radius: 10px;
+    text-align: center;
+}
+.number {
+    display: block;
+    color: #19c9ff;
+    font-size: 23px;
+    margin-top: 10px;
+}
+a { color: #19c9ff; text-decoration: none; }
+.hash {
+    font-size: 12px;
+    word-break: break-all;
+    direction: ltr;
+    text-align: left;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h2>NOVEX COIN</h2>
+<p>NOVEX BLOCK EXPLORER</p>
+<p>Network: TESTNET</p>
+</div>
+
+<h3>📊 إحصائيات الشبكة</h3>
+<div class="stats">
+<div class="stat">البلوكات
+<span class="number">{{ stats.blocks }}</span></div>
+<div class="stat">المعاملات
+<span class="number">{{ stats.transactions }}</span></div>
+<div class="stat">المحافظ
+<span class="number">{{ stats.wallets }}</span></div>
+</div>
+
+<h3>⛓️ البلوكات</h3>
+
+{% for block in blocks %}
+<div class="card">
+<h3>Block #{{ block.block_index }}</h3>
+<p>Hash:</p>
+<div class="hash">{{ block.block_hash }}</div>
+<p>Previous Hash:</p>
+<div class="hash">{{ block.previous_hash }}</div>
+<p>Timestamp: {{ block.timestamp }}</p>
+<p>Nonce: {{ block.nonce }}</p>
+<p>عدد المعاملات: {{ block.transactions | length }}</p>
+<a href="/block/{{ block.block_index }}">عرض تفاصيل البلوك ←</a>
+</div>
+{% endfor %}
+
+</body>
+</html>
