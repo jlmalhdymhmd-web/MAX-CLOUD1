@@ -17,7 +17,8 @@ Welcome to **NOVEX NETWORK**. This guide explains how anyone around the world ca
 Clone the repository and install the required cryptographic and web dependencies:
 
 ```bash
-git clone https://github.com
+git clone https://github.comjlmalhdymhmd-web/MAX-CLOUD1.git
+
 cd MAX-CLOUD1
 pip install -r requirements.txt
 ```
