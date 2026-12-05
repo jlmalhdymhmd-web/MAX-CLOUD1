@@ -1,11 +1,1 @@
-<svg xmlns="http://w3.org" viewBox="0 0 200 200" width="200" height="200">
-  <defs>
-    <linearGradient id="nvxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#19C3FF"/>
-      <stop offset="100%" stop-color="#35E69B"/>
-    </linearGradient>
-  </defs>
-  <circle cx="100" cy="100" r="92" fill="#0B0F20" stroke="url(#nvxGrad)" stroke-width="8"/>
-  <polygon points="100,26 164,63 164,137 100,174 36,137 36,63" fill="#17233F" stroke="url(#nvxGrad)" stroke-width="5"/>
-  <path d="M68 134 V66 L132 134 V66" fill="none" stroke="url(#nvxGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 200 200" width="200" height="200"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#19C3FF"/><stop offset="100%" stop-color="#35E69B"/></linearGradient></defs><circle cx="100" cy="100" r="92" fill="#0B0F20" stroke="url(#g)" stroke-width="8"/><polygon points="100,26 164,63 164,137 100,174 36,137 36,63" fill="#17233F" stroke="url(#g)" stroke-width="5"/><path d="M68 134 V66 L132 134 V66" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>

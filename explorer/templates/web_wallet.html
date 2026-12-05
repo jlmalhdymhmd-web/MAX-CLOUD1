@@ -1,83 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVEX COIN (NVX) — Web Wallet</title>
-<style>
-body{background:#0b0f19;color:#f1f5f9;font-family:system-ui,sans-serif;margin:0;padding:16px}
-.box{max-width:680px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2a44;padding-bottom:12px;margin-bottom:18px}
-h1{font-size:1.25rem;color:#3b82f6;margin:0}
-a{color:#94a3b8;text-decoration:none;font-size:.9rem}
-.card{background:#131a2a;border:1px solid #1f2a44;border-radius:12px;padding:18px;margin-bottom:16px}
-label{display:block;font-size:.85rem;color:#94a3b8;margin:10px 0 5px}
-input{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #1f2a44;background:#090d16;color:#f1f5f9}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-button{padding:10px 14px;border:none;border-radius:8px;font-weight:600;cursor:pointer}
-.p{background:#3b82f6;color:#fff}.g{background:#10b981;color:#042f2e;width:100%}
-.o{background:transparent;border:1px solid #1f2a44;color:#f1f5f9}.d{background:#450a0a;color:#fca5a5}
-.mono{font-family:monospace;word-break:break-all;background:#090d16;padding:10px;border-radius:8px;border:1px solid #1f2a44;font-size:.82rem}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.st{background:#090d16;padding:10px;border-radius:8px;border:1px solid #1f2a44}
-.st strong{display:block;font-size:1.2rem;color:#10b981}
-.msg{padding:10px;border-radius:8px;margin-top:10px;font-size:.88rem;display:none}
-.ok{display:block;background:#064e3b;color:#a7f3d0}.err{display:block;background:#450a0a;color:#fecaca}
-</style>
-</head>
-<body>
-<div class="box">
-<header><h1>NOVEX WEB WALLET (Client-Side)</h1><a href="/">&larr; Explorer</a></header>
-<div class="card" id="setupCard">
-<h3>Create or Import Wallet</h3>
-<p style="color:#94a3b8;font-size:.88rem">Keys are generated and signed locally in your browser. Never sent to any server.</p>
-<button class="p" id="btnGen">+ Generate New NVX Wallet</button>
-<label>Or Import Private Key (64-char Hex):</label>
-<input type="password" id="impKey" placeholder="Paste private key hex...">
-<div class="row"><button class="o" id="btnImp">Import Key</button></div>
-</div>
-<div class="card" id="walCard" style="display:none">
-<div style="display:flex;justify-content:space-between"><strong>Active Wallet</strong><button class="d" id="btnOut">Lock</button></div>
-<label>Address:</label><div class="mono" id="wAddr"></div>
-<div class="stats">
-<div class="st"><span>Balance</span><strong id="wBal">0 NVX</strong></div>
-<div class="st"><span>Nonce</span><strong id="wNon" style="color:#f1f5f9">0</strong></div>
-</div>
-<div class="row">
-<button class="o" id="btnRef">Refresh</button>
-<button class="o" id="btnBak">Backup JSON</button>
-<button class="o" id="btnRev">Show Private Key</button>
-</div>
-<div id="pkBox" style="display:none;margin-top:10px"><label style="color:#fbbf24">Private Key (Secret):</label><div class="mono" id="wPk"></div></div>
-</div>
-<div class="card" id="sndCard" style="display:none">
-<h3>Send NVX</h3>
-<label>Recipient (NVX...):</label><input type="text" id="toAddr" placeholder="NVX...">
-<div style="display:grid;grid-template-columns:2fr 1fr;gap:10px">
-<div><label>Amount (NVX):</label><input type="number" id="amt" min="1" step="1"></div>
-<div><label>Fee (NVX):</label><input type="number" id="fee" min="0" step="1" value="1"></div>
-</div>
-<div class="row"><button class="g" id="btnSend">Sign &amp; Broadcast</button></div>
-<div class="msg" id="txMsg"></div>
-</div>
-</div>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVEX WALLET</title><style>
+:root{--bg:#070B16;--card:#0F172A;--glass:rgba(23,35,63,.85);--cyan:#19C3FF;--mint:#35E69B;--warn:#F59E0B;--danger:#EF4444;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(25,195,255,.25)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:radial-gradient(circle at top,#111D3A 0%,var(--bg) 65%);color:var(--text);font-family:system-ui,sans-serif;min-height:100vh;padding:16px}
+.wrap{max-width:480px;margin:0 auto}header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 18px}.brand{display:flex;align-items:center;gap:10px}.brand img{width:38px;height:38px}
+.brand h1{font-size:1.15rem;font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--mint));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.back-btn{color:var(--cyan);text-decoration:none;font-size:.85rem;background:rgba(25,195,255,.1);padding:7px 12px;border-radius:10px;border:1px solid var(--border);font-weight:600}
+.card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.hero-card{background:linear-gradient(135deg,#0E2442 0%,#0B132B 60%,#0D2E2A 100%);border:1px solid rgba(53,230,155,.35)}.top-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.badge{background:rgba(53,230,155,.15);color:var(--mint);font-size:.75rem;padding:4px 10px;border-radius:20px;font-weight:700;border:1px solid rgba(53,230,155,.3)}
+.bal-label{color:var(--muted);font-size:.85rem}.bal-val{font-size:2.3rem;font-weight:800;margin:4px 0 12px;display:flex;align-items:baseline;gap:8px}.bal-val span{font-size:1rem;color:var(--cyan)}
+.addr-box{background:rgba(7,11,22,.7);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mono{font-family:monospace;font-size:.78rem;direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#E2E8F0}
+.copy-btn{background:rgba(25,195,255,.15);color:var(--cyan);border:none;border-radius:8px;padding:6px 10px;font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}.tab{background:var(--card);border:1px solid rgba(255,255,255,.08);color:var(--muted);padding:11px 6px;border-radius:14px;font-weight:700;font-size:.85rem;cursor:pointer;text-align:center}
+.tab.active{background:linear-gradient(135deg,rgba(25,195,255,.2),rgba(53,230,155,.2));color:#fff;border-color:var(--cyan)}
+label{display:block;color:var(--muted);font-size:.82rem;margin:12px 0 6px;font-weight:600}input{width:100%;background:#070B16;border:1px solid rgba(255,255,255,.12);color:#fff;padding:13px 14px;border-radius:12px;font-size:.95rem;direction:ltr;outline:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{width:100%;border:none;border-radius:14px;padding:14px;font-size:.95rem;font-weight:800;cursor:pointer;margin-top:14px}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--mint));color:#05101E}.btn-sec{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.1)}
+.btn-danger{background:rgba(239,68,68,.15);color:#FCA5A5;border:1px solid rgba(239,68,68,.3);padding:6px 10px;border-radius:10px;font-size:.75rem;font-weight:700;cursor:pointer}
+.sec-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pk-reveal{background:#181207;border:1px dashed var(--warn);border-radius:12px;padding:12px;margin-top:12px;word-break:break-all;font-family:monospace;font-size:.8rem;color:#FDE68A;direction:ltr}
+.msg{margin-top:12px;padding:11px;border-radius:12px;font-size:.85rem;text-align:center;font-weight:600;display:none}.msg.ok{display:block;background:rgba(53,230,155,.15);color:var(--mint);border:1px solid rgba(53,230,155,.3)}.msg.err{display:block;background:rgba(239,68,68,.15);color:#FCA5A5;border:1px solid rgba(239,68,68,.3)}
+</style></head><body><div class="wrap">
 <script type="module">
-import * as ed from 'https://esm.sh/@noble/ed25519@2.1.0';
-import { sha512 } from 'https://esm.sh/@noble/hashes@1.4.0/sha512';
+import * as ed from 'https://esm.sh';
+import { sha512 } from 'https://esm.sh';
 ed.etc.sha512Sync = (...m) => sha512(ed.etc.concatBytes(...m));
-const K='nvx_web_pk';let pk=null,pub=null,addr=null,nonce=0;
-const toHex=b=>Array.from(b).map(x=>x.toString(16).padStart(2,'0')).join('');
-const fromHex=h=>{const c=h.trim();if(!/^[0-9a-fA-F]{64}$/.test(c))throw new Error('Need 64-char hex key');const u=new Uint8Array(32);for(let i=0;i<32;i++)u[i]=parseInt(c.substr(i*2,2),16);return u};
-const getAddr=async p=>'NVX'+toHex(new Uint8Array(await crypto.subtle.digest('SHA-256',p))).slice(0,40);
-const canon=o=>{const s={};Object.keys(o).sort().forEach(k=>s[k]=o[k]);return JSON.stringify(s)};
-async function load(h){const b=fromHex(h),p=ed.getPublicKey(b);pk=toHex(b);pub=toHex(p);addr=await getAddr(p);localStorage.setItem(K,pk);document.getElementById('wAddr').textContent=addr;document.getElementById('wPk').textContent=pk;document.getElementById('setupCard').style.display='none';document.getElementById('walCard').style.display='block';document.getElementById('sndCard').style.display='block';await ref()}
-async function ref(){if(!addr)return;const r=await(await fetch('/api/balance/'+addr)).json();document.getElementById('wBal').textContent=(r.balance??0)+' NVX';nonce=r.nonce??0;document.getElementById('wNon').textContent=nonce}
-document.getElementById('btnGen').onclick=()=>load(toHex(ed.utils.randomPrivateKey()));
-document.getElementById('btnImp').onclick=()=>load(document.getElementById('impKey').value).catch(e=>alert(e.message));
-document.getElementById('btnRef').onclick=ref;
-document.getElementById('btnRev').onclick=()=>{const x=document.getElementById('pkBox');x.style.display=x.style.display==='none'?'block':'none'};
-document.getElementById('btnBak').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({network:'NOVEX',address:addr,public_key:pub,private_key:pk},null,2)]));a.download=addr+'.json';a.click()};
-document.getElementById('btnOut').onclick=()=>{if(confirm('Clear wallet?')){localStorage.removeItem(K);location.reload()}};
-document.getElementById('btnSend').onclick=async()=>{const m=document.getElementById('txMsg');m.className='msg';try{const to=document.getElementById('toAddr').value.trim(),amount=parseInt(document.getElementById('amt').value,10),fee=parseInt(document.getElementById('fee').value||'0',10);if(!to.startsWith('NVX'))throw new Error('Invalid NVX address');if(!amount||amount<=0)throw new Error('Invalid amount');await ref();const data={sender:addr,receiver:to,amount,nonce,public_key:pub};if(fee>0)data.fee=fee;const sig=toHex(ed.sign(new TextEncoder().encode(canon(data)),fromHex(pk)));const res=await(await fetch('/api/transactions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data,signature:sig})})).json();if(!res.success)throw new Error(res.error||res.message||'Rejected');m.textContent='Sent! Block #'+res.block_index;m.className='msg ok';await ref()}catch(e){m.textContent=e.message;m.className='msg err'}};
-if(localStorage.getItem(K))load(localStorage.getItem(K)).catch(()=>localStorage.removeItem(K));
+const K = 'nvx_web_pk'; let pk = null, pub = null, addr = null, nonce = 0;
+const toHex = b => Array.from(b).map(x => x.toString(16).padStart(2, '0')).join('');
+const fromHex = h => { const c = h.trim(); if (!/^[0-9a-fA-F]{64}$/.test(c)) throw new Error('المفتاح يجب أن يكون 64 حرف Hex'); const u = new Uint8Array(32); for (let i = 0; i < 32; i++) u[i] = parseInt(c.substr(i * 2, 2), 16); return u; };
+const getAddr = async p => 'NVX' + toHex(new Uint8Array(await crypto.subtle.digest('SHA-256', p))).slice(0, 40);
+const canon = o => { const s = {}; Object.keys(o).sort().forEach(k => s[k] = o[k]); return JSON.stringify(s); };
+async function load(h) { const b = fromHex(h), p = ed.getPublicKey(b); pk = toHex(b); pub = toHex(p); addr = await getAddr(p); localStorage.setItem(K, pk); document.getElementById('wAddr').textContent = addr; document.getElementById('wAddrRecv').textContent = addr; document.getElementById('wPk').textContent = pk; document.getElementById('setupCard').style.display = 'none'; document.getElementById('walletArea').style.display = 'block'; await ref(); }
+async function ref() { if (!addr) return; const r = await (await fetch('/api/balance/' + addr)).json(); document.getElementById('wBal').textContent = r.balance ?? 0; nonce = r.nonce ?? 0; document.getElementById('wNon').textContent = nonce; }
+const copyTxt = (t, b) => { navigator.clipboard.writeText(t); const o = b.textContent; b.textContent = 'تم النسخ ✓'; setTimeout(() => b.textContent = o, 1500); };
+document.querySelectorAll('.tab').forEach(t => { t.onclick = () => { document.querySelectorAll('.tab').forEach(x => x.classList.remove('active')); t.classList.add('active'); ['sendTab', 'recvTab', 'secTab'].forEach(i => document.getElementById(i).style.display = 'none'); document.getElementById(t.dataset.tab).style.display = 'block'; }; });
+document.getElementById('btnGen').onclick = () => load(toHex(ed.utils.randomPrivateKey()));
+document.getElementById('btnImp').onclick = () => load(document.getElementById('impKey').value).catch(e => alert(e.message));
+document.getElementById('btnRef').onclick = async () => { await ref(); alert('تم تحديث الرصيد'); };
+document.getElementById('btnCopyAddr').onclick = e => copyTxt(addr, e.target);
+document.getElementById('btnCopyRecv').onclick = e => copyTxt(addr, e.target);
+document.getElementById('btnCopyPk').onclick = e => copyTxt(pk, e.target);
+document.getElementById('btnRev').onclick = () => { const x = document.getElementById('pkBox'); x.style.display = x.style.display === 'none' ? 'block' : 'none'; };
+document.getElementById('btnBak').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ network: 'NOVEX', address: addr, public_key: pub, private_key: pk }, null, 2)])); a.download = addr + '.json'; a.click(); };
+document.getElementById('btnOut').onclick = () => { if (confirm('هل تريد تسجيل الخروج؟')) { localStorage.removeItem(K); location.reload(); } };
+document.getElementById('btnSend').onclick = async () => { const m = document.getElementById('txMsg'); m.className = 'msg'; try { const to = document.getElementById('toAddr').value.trim(), amount = parseInt(document.getElementById('amt').value, 10), fee = parseInt(document.getElementById('fee').value || '0', 10); if (!to.startsWith('NVX') || to.length < 10) throw new Error('عنوان المُستلم غير صالح'); if (!amount || amount <= 0) throw new Error('أدخل مبلغاً أكبر من 0'); await ref(); const data = { sender: addr, receiver: to, amount, nonce, public_key: pub }; if (fee > 0) data.fee = fee; const sig = toHex(ed.sign(new TextEncoder().encode(canon(data)), fromHex(pk))); const res = await (await fetch('/api/transactions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data, signature: sig }) })).json(); if (!res.success) throw new Error(res.error || res.message || 'تم رفض المعاملة'); m.textContent = 'تم الإرسال في البلوك #' + res.block_index; m.className = 'msg ok'; await ref(); } catch (e) { m.textContent = e.message; m.className = 'msg err'; } };
+if (localStorage.getItem(K)) load(localStorage.getItem(K)).catch(() => localStorage.removeItem(K));
 </script></body></html>
