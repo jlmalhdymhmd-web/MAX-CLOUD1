@@ -63,6 +63,7 @@ h2,a {color:#19c9ff}
 
 <p class="label">المبلغ</p>
 <p class="amount">{{ tx.data.amount }} NVX</p>
+<p>الرسوم (Fee): {{ tx.data.fee | default(0) }} NVX</p>
 
 <p>Nonce: {{ tx.data.nonce }}</p>
 

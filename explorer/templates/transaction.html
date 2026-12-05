@@ -24,6 +24,7 @@ h2,a{color:#19c9ff}
 <p>إلى المحفظة:</p>
 <div class="hash">{{ tx.receiver }}</div>
 <p>المبلغ: {{ tx.amount }} NVX</p>
+<p>الرسوم (Fee): {{ tx.fee | default(0) }} NVX</p>
 <p>Nonce: {{ tx.nonce }}</p>
 <p>Block: <a href="/block/{{ tx.block_index }}">{{ tx.block_index }}</a></p>
 <p>التحقق من التوقيع:
